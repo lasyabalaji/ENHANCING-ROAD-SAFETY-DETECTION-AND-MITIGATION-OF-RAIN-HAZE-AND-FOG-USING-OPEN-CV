@@ -75,16 +75,15 @@ def _gf_color(I, p, r, eps, s=None):
 
     var_I_bb = box(I[:,:,2] * I[:,:,2], r) / N - mI_b * mI_b;
 
-    a = np.zeros((h, w, 3))
-    for i in range(h):
-        for j in range(w):
-            sig = np.array([
-                [var_I_rr[i,j], var_I_rg[i,j], var_I_rb[i,j]],
-                [var_I_rg[i,j], var_I_gg[i,j], var_I_gb[i,j]],
-                [var_I_rb[i,j], var_I_gb[i,j], var_I_bb[i,j]]
-            ])
-            covIp = np.array([covIp_r[i,j], covIp_g[i,j], covIp_b[i,j]])
-            a[i,j,:] = np.linalg.solve(sig + eps * np.eye(3), covIp)
+    # Solve all the per-pixel 3x3 systems in one vectorized call instead of a
+    # Python loop over every pixel.
+    sig = np.stack([
+        np.stack([var_I_rr, var_I_rg, var_I_rb], axis=-1),
+        np.stack([var_I_rg, var_I_gg, var_I_gb], axis=-1),
+        np.stack([var_I_rb, var_I_gb, var_I_bb], axis=-1),
+    ], axis=-2) + eps * np.eye(3)
+    covIp = np.stack([covIp_r, covIp_g, covIp_b], axis=-1)
+    a = np.linalg.solve(sig, covIp[..., np.newaxis])[..., 0]
 
     b = mP - a[:,:,0] * mI_r - a[:,:,1] * mI_g - a[:,:,2] * mI_b
 
@@ -161,8 +160,9 @@ def guided_filter(I, p, r, eps, s=None):
         eps - regularization (roughly, allowable variance of non-edge noise)
         s - subsampling factor for fast guided filter
     """
-    if p.ndim == 2:
-        p3 = p[:,:,np.newaxis]
+    p3 = p[:,:,np.newaxis] if p.ndim == 2 else p
+    # The box filter needs the image to be larger than the window.
+    r = min(r, (min(p3.shape[:2]) - 1) // 2)
 
     out = np.zeros_like(p3)
     for ch in range(p3.shape[2]):

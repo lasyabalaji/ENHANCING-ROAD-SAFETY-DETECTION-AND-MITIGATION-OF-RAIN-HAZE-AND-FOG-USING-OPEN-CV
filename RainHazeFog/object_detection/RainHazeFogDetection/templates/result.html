@@ -30,22 +30,24 @@
 				<font color="red" size="5">
 				
 					Input Image<br/>
-					<img src="{% static 'src.jpg'%}" height="400" width="500"><br/><br/>
+					<img src="{{ result_url }}src.jpg" height="400" width="500"><br/><br/>
 
 					Dark Image<br/>
-					<img src="{% static 'dark.jpg'%}" height="400" width="500"><br/><br/>
+					<img src="{{ result_url }}dark.jpg" height="400" width="500"><br/><br/>
 
 					Light Image<br/>
-					<img src="{% static 'light.jpg'%}" height="400" width="500"><br/><br/>
+					<img src="{{ result_url }}light.jpg" height="400" width="500"><br/><br/>
 				
 					Transmission Image<br/>
-					<img src="{% static 'tran.jpg'%}" height="400" width="500"><br/><br/>
+					<img src="{{ result_url }}tran.jpg" height="400" width="500"><br/><br/>
 
 					Guided Filter Transmission Image<br/>
-					<img src="{% static 'gtran.jpg'%}" height="400" width="500"><br/><br/>
+					<img src="{{ result_url }}gtran.jpg" height="400" width="500"><br/><br/>
 
 					Recovered Image<br/>
-					<img src="{% static 'dst.jpg'%}" height="400" width="500">
+					<img src="{{ result_url }}dst.jpg" height="400" width="500"><br/><br/>
+
+					<a href="/"><font color="red">Try another image</font></a>
 
 				</font>
 

@@ -27,12 +27,16 @@
 		<div id="site_content">
 			<div id="content">
 
+				{% if message %}
+				<p><font color="red" size="4">{{ message }}</font></p>
+				{% endif %}
+
 				<form name="form" action="/predict/" enctype="multipart/form-data" method="post">
 					{% csrf_token %}
 					<div class="form_settings">
 
 						<p>
-							<span>Photo :</span><input class="contact" type="file" name="photo" value="" />
+							<span>Photo :</span><input class="contact" type="file" name="photo" accept="image/*" required />
 						</p>
 
 						<p style="padding-top: 15px">
