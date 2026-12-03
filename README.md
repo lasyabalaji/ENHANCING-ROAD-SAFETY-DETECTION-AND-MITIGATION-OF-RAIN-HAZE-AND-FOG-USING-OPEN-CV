@@ -61,6 +61,43 @@ Enhancement quality was evaluated using standard, objective image quality metric
 
 These metrics were used to compare enhancement techniques, identify failure modes, and determine the most reliable method for downstream object detection.
 
+The figures below are the ones given in the project report and paper.
+
+### Filter comparison
+
+Accuracy and processing time of the transmission-map refinement filters:
+
+| Filter                     | Accuracy (%) | Time (s) |
+|----------------------------|-------------:|---------:|
+| Gaussian filter            | 70           | 5        |
+| Bilateral filter           | 88.3         | 3        |
+| Laplacian matting filter   | 94           | 2        |
+| **Guided filter (proposed)** | **99**     | **1**    |
+
+### Dehazing quality (PSNR / SSIM)
+
+Evaluated on the RESIDE dataset (4,000 training and 1,000 test hazy/clear image pairs):
+
+| Method                           | PSNR (dB) | SSIM     |
+|----------------------------------|----------:|---------:|
+| Dark Channel Prior (DCP)         | 17.2      | 0.68     |
+| Color Attenuation Prior (CAP)    | 18.5      | –        |
+| DehazeNet (CNN)                  | –         | 0.81     |
+| **Proposed hybrid method (HDLHR)** | **22.5** | **0.89** |
+
+– : value shown only in the paper's comparison chart, not stated in the text.
+
+### Classification accuracy
+
+Confusion matrix for hazy vs. clear classification on 1,000 test images:
+
+|                  | Predicted hazy | Predicted clear |
+|------------------|---------------:|----------------:|
+| **Actual hazy**  | 485            | 15              |
+| **Actual clear** | 12             | 488             |
+
+Accuracy = (485 + 488) / 1000 = **97.3%**
+
 ## Tech Stack
 
 - Python
