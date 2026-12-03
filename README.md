@@ -96,7 +96,17 @@ Confusion matrix for hazy vs. clear classification on 1,000 test images:
 | **Actual hazy**  | 485            | 15              |
 | **Actual clear** | 12             | 488             |
 
-Accuracy = (485 + 488) / 1000 = **97.3%**
+Metrics calculated from this confusion matrix:
+
+| Metric                 | Hazy class | Clear class | Overall   |
+|------------------------|-----------:|------------:|----------:|
+| Precision              | 97.6%      | 97.0%       | 97.3%     |
+| Recall (success rate)  | 97.0%      | 97.6%       | 97.3%     |
+| F1 score               | 97.3%      | 97.3%       | 97.3%     |
+| Accuracy               |            |             | **97.3%** |
+| Error rate             |            |             | 2.7%      |
+
+Overall precision, recall and F1 are macro averages of the two classes. Accuracy = (485 + 488) / 1000.
 
 ## Tech Stack
 
