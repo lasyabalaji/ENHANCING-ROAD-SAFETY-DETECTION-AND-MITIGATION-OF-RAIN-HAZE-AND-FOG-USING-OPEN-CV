@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# Local database (create with: python manage.py migrate)
+db.sqlite3
+
+# Uploaded images and generated results
+webapp/media/
+webapp/pictures/
+object_detection/pictures/

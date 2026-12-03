@@ -14,8 +14,8 @@ Poor visibility caused by haze, fog, and rain significantly degrades the perform
 
 ## Architecture
 
-- **Backend:** Django web application (`RainHazeFogDetection`)
-- **Core Pipeline:** `RainHazeFog/object_detection` — handles image enhancement and object detection
+- **Backend:** Django web application (`webapp/`)
+- **Core Pipeline:** `webapp/rhfd/haze_removal.py` (image enhancement) and `object_detection/` (object detection)
 - **Object Detection:** Real-time detection applied to enhanced output
 
 ## Evaluation
@@ -36,24 +36,51 @@ These metrics were used to compare enhancement techniques, identify failure mode
 
 ## Setup
 
+Requires Python 3.6 (Anaconda recommended).
+
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd RainHazeFogDetection
+cd <repo-folder>/webapp
 
-# Install dependencies
+# Create an environment and install dependencies
+conda create -n major python==3.6.9
+conda activate major
 pip install -r requirements.txt
+
+# First time only: create the local database
+python manage.py migrate
 
 # Run the Django development server
 python manage.py runserver
 ```
 
+Open http://127.0.0.1:8000, upload an image and click **Predict**.
+
+To run object detection on video (TensorFlow 1.14):
+
+```bash
+cd object_detection
+pip install -r requirements.txt
+python object_detection_ruf.py
+```
+
 ## Project Structure
 
 ```
-RainHazeFog/
-└── object_detection/
-    └── RainHazeFogDetection/   # Django project
+.
+├── webapp/                     # Django web app
+│   ├── manage.py
+│   ├── requirements.txt
+│   ├── RainHazeFogDetection/   # Django settings and URLs
+│   ├── rhfd/                   # App: haze_removal.py (DCP pipeline), gf.py (guided filter), views.py
+│   ├── templates/              # Upload and result pages
+│   └── static/                 # CSS and images
+└── object_detection/           # TensorFlow Object Detection API (TF 1.x)
+    ├── object_detection_ruf.py # Object detection on road video
+    ├── faster_rcnn/            # Pre-trained Faster R-CNN model
+    ├── demo/                   # Sample hazy images
+    └── requirements.txt        # Full environment for the TensorFlow scripts
 ```
 
 ## Motivation
