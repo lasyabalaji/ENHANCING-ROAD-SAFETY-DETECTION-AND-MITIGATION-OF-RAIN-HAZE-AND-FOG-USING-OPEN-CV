@@ -12,6 +12,40 @@ Poor visibility caused by haze, fog, and rain significantly degrades the perform
 - **Guided Filtering** — refines the transmission map produced by DCP, smoothing noise while preserving sharp edges that a raw DCP estimate tends to blur or blocky-fy.
 - **CNN-based Parameter Tuning** — adaptively tunes color and brightness restoration parameters per image using a convolutional neural network, rather than relying on fixed, manually chosen parameters that don't generalize well across varying weather/lighting conditions.
 
+## Results
+
+### Pipeline steps
+
+Each step of the Dark Channel Prior method on a hazy road image:
+
+![Pipeline steps](docs/images/pipeline.jpg)
+
+### Before and after
+
+**Fog**
+
+![Fog: input vs dehazed](docs/images/fog.jpg)
+
+**Haze**
+
+![Haze: input vs dehazed](docs/images/haze.jpg)
+
+**Rain with haze**
+
+![Rain with haze: input vs dehazed](docs/images/rain_haze.jpg)
+
+**Misty road**
+
+![Misty road: input vs dehazed](docs/images/misty_road.jpg)
+
+### Limitations
+
+In very dense fog, where almost no detail is left in the image, the Dark Channel Prior can produce
+blocky artefacts and bright patches around light sources such as headlights. It also reduces the
+haze that comes with rain but does not remove the rain streaks themselves.
+
+![Dense fog: input vs dehazed](docs/images/dense_fog.jpg)
+
 ## Architecture
 
 - **Backend:** Django web application (`webapp/`)
@@ -76,6 +110,7 @@ python object_detection_ruf.py
 │   ├── rhfd/                   # App: haze_removal.py (DCP pipeline), gf.py (guided filter), views.py
 │   ├── templates/              # Upload and result pages
 │   └── static/                 # CSS and images
+├── docs/images/                # Result images used in this README
 └── object_detection/           # TensorFlow Object Detection API (TF 1.x)
     ├── object_detection_ruf.py # Object detection on road video
     ├── faster_rcnn/            # Pre-trained Faster R-CNN model
